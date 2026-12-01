@@ -124,7 +124,16 @@ footer{margin-top:16px;font-size:12px;color:var(--mut)}
 #wlbg{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
 .bar select{font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
 .bar select:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+:root{--ha1:#E23CD0;--hb1:#8E54F0;--ha2:#0092AD;--hb2:#4B4FE8;--ha3:#8E54F0;--hb3:#3D6BFF;--ha4:#0FA37A;--hb4:#0E7FA8}
+.h1{background:linear-gradient(135deg,var(--ha1),var(--hb1));--c1:var(--ha1)}.h2{background:linear-gradient(135deg,var(--ha2),var(--hb2));--c1:var(--ha2)}.h3{background:linear-gradient(135deg,var(--ha3),var(--hb3));--c1:var(--ha3)}.h4{background:linear-gradient(135deg,var(--ha4),var(--hb4));--c1:var(--ha4)}
+#go{background:linear-gradient(135deg,var(--ha1),var(--hb1));box-shadow:0 0 calc(var(--blur)*1.5px) -2px var(--ha1)}
+:root[data-theme="ocean"]{--bg:#04141F;--card:#0A2233;--ink:#E3F4FF;--mut:#86A9BF;--line:#16415C;--teal:#22D3EE;--amber:#FCD34D;--coral:#FB7185;--navy:#38BDF8;--sky:#818CF8;--on:#04141F;--gl:rgba(34,211,238,.2);--g1:rgba(56,189,248,.18);--g2:rgba(34,211,238,.1);--blur:10;color-scheme:dark;--ha1:#0EA5E9;--hb1:#2563EB;--ha2:#06B6D4;--hb2:#0E7490;--ha3:#6366F1;--hb3:#3B82F6;--ha4:#14B8A6;--hb4:#0369A1}
+:root[data-theme="sunset"]{--bg:#1A0B14;--card:#2A1220;--ink:#FFEFE6;--mut:#C9A0A8;--line:#5A2A3E;--teal:#FF9F43;--amber:#FFD166;--coral:#FF4D6D;--navy:#C77DFF;--sky:#FF7AA2;--on:#1A0B14;--gl:rgba(255,159,67,.2);--g1:rgba(255,77,109,.18);--g2:rgba(255,159,67,.1);--blur:10;color-scheme:dark;--ha1:#FF4D6D;--hb1:#C2185B;--ha2:#FF9F43;--hb2:#E4572E;--ha3:#C77DFF;--hb3:#7B2CBF;--ha4:#F59E0B;--hb4:#D9480F}
+:root[data-theme="foret"]{--bg:#07140E;--card:#0E2217;--ink:#E6F7EC;--mut:#8FB09B;--line:#1F4A33;--teal:#34D399;--amber:#FDE047;--coral:#FB923C;--navy:#A3E635;--sky:#2DD4BF;--on:#07140E;--gl:rgba(52,211,153,.2);--g1:rgba(163,230,53,.14);--g2:rgba(52,211,153,.1);--blur:10;color-scheme:dark;--ha1:#22C55E;--hb1:#0F766E;--ha2:#84CC16;--hb2:#15803D;--ha3:#14B8A6;--hb3:#0E7490;--ha4:#EAB308;--hb4:#CA8A04}
+:root[data-theme="sable"]{--bg:#F6F0E6;--card:#FFFDF8;--ink:#2B2118;--mut:#7A6A58;--line:#E4D8C6;--teal:#0F766E;--amber:#B45309;--coral:#C2410C;--navy:#6D4C41;--sky:#C9A27A;--on:#fff;--gl:transparent;--g1:transparent;--g2:transparent;--blur:0;color-scheme:light;--ha1:#D97706;--hb1:#B45309;--ha2:#0F766E;--hb2:#115E59;--ha3:#9A3412;--hb3:#7C2D12;--ha4:#65A30D;--hb4:#3F6212}
+.pk .ddp{left:auto;right:0;min-width:280px}.pkt{margin:4px 0 6px;font-size:12px}.pkr{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.pkr button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:border-color .2s,box-shadow .2s}.pkr button:hover,.pkr button[aria-pressed=true]{border-color:var(--teal);box-shadow:0 0 calc(var(--blur)*1px) -2px var(--teal)}.pkr button[aria-pressed=true]{font-weight:600}.pkr i{width:16px;height:16px;border-radius:50%;border:1px solid var(--line)}
 </style>
+<script>try{var t=localStorage.getItem("aro_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <section id="gate">
@@ -141,7 +150,7 @@ footer{margin-top:16px;font-size:12px;color:var(--mut)}
 <div id="splash" hidden><span class="spin"></span>Reconnexion en cours…</div>
 <div id="app" hidden>
 <div class="bar">
-  <div class="usr"><label class="mut" style="display:flex;gap:6px;align-items:center">Fond <select id="bgs" aria-label="Choisir le fond animé"><option value="aurora">Aurore</option><option value="stars">Constellation</option><option value="grid">Grille néon</option><option value="waves">Vagues</option><option value="none">Aucun</option></select></label><span class="mut" id="who"></span><button class="lnk" id="rf">Actualiser</button><button class="lnk" id="out">Se déconnecter</button></div>
+  <div class="usr"><details class="dd pk"><summary>Thème et fond</summary><div class="ddp"><p class="mut pkt">Thème</p><div id="themes" class="pkr"></div><p class="mut pkt">Fond animé</p><div id="bgsw" class="pkr"></div></div></details><select id="bgs" hidden><option value="aurora">Aurore</option><option value="stars">Constellation</option><option value="grid">Grille néon</option><option value="waves">Vagues</option><option value="bulles">Bulles</option><option value="pluie">Pluie</option><option value="lucioles">Lucioles</option><option value="ondes">Ondes</option><option value="none">Aucun</option></select><span class="mut" id="who"></span><button class="lnk" id="rf">Actualiser</button><button class="lnk" id="out">Se déconnecter</button></div>
 </div>
 <div id="p2">
  <header class="top">
@@ -181,11 +190,11 @@ footer{margin-top:16px;font-size:12px;color:var(--mut)}
 // Fond animé : un seul canvas fixe derrière la page, 30 images/s au plus, en pause quand l'onglet est caché.
 const cv=document.createElement('canvas');cv.id='wlbg';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
 const cx=cv.getContext('2d'),root=document.documentElement,RM=matchMedia('(prefers-reduced-motion: reduce)'),KEY='wl_bg',sel=document.querySelector('#bgs');
-let W=0,H=0,mode='aurora',raf=0,last=0,k=1,cols=[],parts=[],t0=performance.now(),rt=0;
+let S={},W=0,H=0,mode='aurora',raf=0,last=0,k=1,cols=[],parts=[],t0=performance.now(),rt=0;
 const parse=c=>{c=c.trim();if(c[0]==='#'){if(c.length===4)c='#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3];return[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]}const m=c.match(/[\d.]+/g);return m?m.slice(0,3).map(Number):[120,120,255]};
 const rgba=(c,a)=>'rgba('+c[0]+','+c[1]+','+c[2]+','+(a*k).toFixed(3)+')';
-function theme(){const cs=getComputedStyle(root),g=n=>parse(cs.getPropertyValue(n));cols=[g('--teal'),g('--navy'),g('--coral'),g('--sky'),g('--amber')];k=root.dataset.theme==='light'?.5:1}
-function size(){const d=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d);cx.setTransform(d,0,0,d,0,0);
+function theme(){const cs=getComputedStyle(root),g=n=>parse(cs.getPropertyValue(n));cols=[g('--teal'),g('--navy'),g('--coral'),g('--sky'),g('--amber')];k=/^(light|sable)$/.test(root.dataset.theme||'')?.5:1}
+function size(){S={};const d=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d);cx.setTransform(d,0,0,d,0,0);
  const n=Math.min(90,Math.round(W*H/16000));parts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*22,vy:(Math.random()-.5)*22,c:Math.floor(Math.random()*3)}))}
 const D={
  aurora(t){const B=[[.2,.25,.55,0,.9,.7],[.8,.2,.5,1,.7,1.1],[.55,.8,.6,2,1.1,.8],[.1,.85,.45,3,.8,1.2],[.9,.75,.4,4,1,.9]];
@@ -198,7 +207,14 @@ const D={
   lines(cols[1],.1);const p=((t*.07)%1.5-.25)*W;cx.save();cx.beginPath();cx.rect(p-170,0,340,H);cx.clip();lines(cols[0],.4);cx.restore();
   const g=cx.createLinearGradient(p-170,0,p+170,0);g.addColorStop(0,rgba(cols[0],0));g.addColorStop(.5,rgba(cols[0],.06));g.addColorStop(1,rgba(cols[0],0));cx.fillStyle=g;cx.fillRect(p-170,0,340,H)},
  waves(t){for(let i=0;i<3;i++){const y0=H*(.7+i*.08),amp=22+i*10,len=.0042-i*.0007,sp=.5+i*.25,c=cols[i];cx.beginPath();cx.moveTo(0,H);
-  for(let x=0;x<=W;x+=10)cx.lineTo(x,y0+Math.sin(x*len+t*sp+i)*amp+Math.sin(x*len*2.3-t*sp*.7)*amp*.4);cx.lineTo(W,H);cx.closePath();cx.fillStyle=rgba(c,.1);cx.fill();cx.strokeStyle=rgba(c,.3);cx.lineWidth=1.2;cx.stroke()}}
+  for(let x=0;x<=W;x+=10)cx.lineTo(x,y0+Math.sin(x*len+t*sp+i)*amp+Math.sin(x*len*2.3-t*sp*.7)*amp*.4);cx.lineTo(W,H);cx.closePath();cx.fillStyle=rgba(c,.1);cx.fill();cx.strokeStyle=rgba(c,.3);cx.lineWidth=1.2;cx.stroke()}},
+ bulles(t,dt){if(!S.b)S.b=Array.from({length:Math.max(14,Math.round(W*H/38000))},()=>({x:Math.random()*W,y:Math.random()*H,r:6+Math.random()*26,v:12+Math.random()*26,c:Math.floor(Math.random()*5),p:Math.random()*6}));
+  S.b.forEach(o=>{o.y-=o.v*dt;if(o.y<-o.r*2){o.y=H+o.r*2;o.x=Math.random()*W}const x=o.x+Math.sin(t*.6+o.p)*14;cx.beginPath();cx.arc(x,o.y,o.r,0,6.3);cx.fillStyle=rgba(cols[o.c],.06);cx.fill();cx.strokeStyle=rgba(cols[o.c],.32);cx.lineWidth=1.2;cx.stroke()})},
+ pluie(t,dt){if(!S.r)S.r=Array.from({length:Math.max(30,Math.round(W/14))},()=>({x:Math.random()*W,y:Math.random()*H,l:30+Math.random()*70,v:260+Math.random()*320,c:Math.floor(Math.random()*3)}));
+  cx.lineWidth=1.3;S.r.forEach(o=>{o.y+=o.v*dt;if(o.y-o.l>H){o.y=-10;o.x=Math.random()*W}const g=cx.createLinearGradient(o.x,o.y-o.l,o.x,o.y);g.addColorStop(0,rgba(cols[o.c],0));g.addColorStop(1,rgba(cols[o.c],.5));cx.strokeStyle=g;cx.beginPath();cx.moveTo(o.x,o.y-o.l);cx.lineTo(o.x,o.y);cx.stroke()})},
+ lucioles(t,dt){if(!S.f)S.f=Array.from({length:Math.max(18,Math.round(W*H/30000))},()=>({x:Math.random()*W,y:Math.random()*H,a:Math.random()*6.3,s:.4+Math.random()*.8,p:Math.random()*6,c:Math.floor(Math.random()*5)}));
+  S.f.forEach(o=>{o.a+=(Math.random()-.5)*dt*3;o.x+=Math.cos(o.a)*o.s*30*dt;o.y+=Math.sin(o.a)*o.s*30*dt;if(o.x<0)o.x=W;if(o.x>W)o.x=0;if(o.y<0)o.y=H;if(o.y>H)o.y=0;const l=.25+.75*(.5+.5*Math.sin(t*1.4*o.s+o.p)),g=cx.createRadialGradient(o.x,o.y,0,o.x,o.y,22);g.addColorStop(0,rgba(cols[o.c],.7*l));g.addColorStop(1,rgba(cols[o.c],0));cx.fillStyle=g;cx.fillRect(o.x-22,o.y-22,44,44)})},
+ ondes(t){const M=Math.max(W,H);[[.12,.18,0],[.88,.82,2]].forEach(([px,py,ci])=>{for(let i=0;i<5;i++){const p=((t*.09+i*.2)%1);cx.beginPath();cx.arc(px*W,py*H,p*M*.95,0,6.3);cx.strokeStyle=rgba(cols[(ci+i)%cols.length],(1-p)*.38);cx.lineWidth=1.5;cx.stroke()}})}
 };
 function frame(ts){raf=requestAnimationFrame(frame);if(ts-last<33)return;const dt=Math.min(.1,(ts-last)/1000);last=ts;
  cx.clearRect(0,0,W,H);cx.globalCompositeOperation=k===1?'lighter':'source-over';D[mode]((ts-t0)/1000,dt);window.__bgFrames=(window.__bgFrames||0)+1}
@@ -419,6 +435,18 @@ render();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
 new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 };
+</script>
+<script>
+(function(){
+const R=document.documentElement,$=s=>document.querySelector(s),KEY='aro_theme';
+const T=[['neon','Néon','#00F0FF','#FF2BD6'],['light','Clair','#0E8A86','#D9E1E8'],['ocean','Océan','#22D3EE','#2563EB'],['sunset','Crépuscule','#FF9F43','#FF4D6D'],['foret','Forêt','#34D399','#A3E635'],['sable','Sable','#B45309','#F6F0E6']];
+const B=[['aurora', 'Aurore'], ['stars', 'Constellation'], ['grid', 'Grille néon'], ['waves', 'Vagues'], ['bulles', 'Bulles'], ['pluie', 'Pluie'], ['lucioles', 'Lucioles'], ['ondes', 'Ondes'], ['none', 'Aucun']];
+let th=R.dataset.theme||'neon';if(!T.some(x=>x[0]===th))th='neon';
+const draw=()=>{[...$('#themes').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===th));[...$('#bgsw').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===window.WLBG.get()))};
+T.forEach(([id,nm,a,b])=>{const e=document.createElement('button');e.type='button';e.dataset.v=id;e.innerHTML='<i style="background:linear-gradient(135deg,'+a+','+b+')"></i>'+nm;e.onclick=()=>{th=id;R.dataset.theme=id;try{localStorage.setItem(KEY,id)}catch(x){}draw()};$('#themes').append(e)});
+B.forEach(([id,nm])=>{const e=document.createElement('button');e.type='button';e.dataset.v=id;e.textContent=nm;e.onclick=()=>{window.WLBG.set(id);draw()};$('#bgsw').append(e)});
+R.dataset.theme=th;draw();
+})();
 </script>
 <script>
 (function(){
