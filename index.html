@@ -132,6 +132,7 @@ footer{margin-top:16px;font-size:12px;color:var(--mut)}
 :root[data-theme="foret"]{--bg:#07140E;--card:#0E2217;--ink:#E6F7EC;--mut:#8FB09B;--line:#1F4A33;--teal:#34D399;--amber:#FDE047;--coral:#FB923C;--navy:#A3E635;--sky:#2DD4BF;--on:#07140E;--gl:rgba(52,211,153,.2);--g1:rgba(163,230,53,.14);--g2:rgba(52,211,153,.1);--blur:10;color-scheme:dark;--ha1:#22C55E;--hb1:#0F766E;--ha2:#84CC16;--hb2:#15803D;--ha3:#14B8A6;--hb3:#0E7490;--ha4:#EAB308;--hb4:#CA8A04}
 :root[data-theme="sable"]{--bg:#F6F0E6;--card:#FFFDF8;--ink:#2B2118;--mut:#7A6A58;--line:#E4D8C6;--teal:#0F766E;--amber:#B45309;--coral:#C2410C;--navy:#6D4C41;--sky:#C9A27A;--on:#fff;--gl:transparent;--g1:transparent;--g2:transparent;--blur:0;color-scheme:light;--ha1:#D97706;--hb1:#B45309;--ha2:#0F766E;--hb2:#115E59;--ha3:#9A3412;--hb3:#7C2D12;--ha4:#65A30D;--hb4:#3F6212}
 .pk .ddp{left:auto;right:0;min-width:280px}.pkt{margin:4px 0 6px;font-size:12px}.pkr{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.pkr button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:border-color .2s,box-shadow .2s}.pkr button:hover,.pkr button[aria-pressed=true]{border-color:var(--teal);box-shadow:0 0 calc(var(--blur)*1px) -2px var(--teal)}.pkr button[aria-pressed=true]{font-weight:600}.pkr i{width:16px;height:16px;border-radius:50%;border:1px solid var(--line)}
+.hx td{background:color-mix(in srgb,var(--teal) 6%,transparent);white-space:pre-wrap;line-height:1.5}.hr{cursor:pointer}.hr:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}#hdd{display:flex;flex-wrap:wrap;gap:8px}
 </style>
 <script>try{var t=localStorage.getItem("aro_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -150,6 +151,7 @@ footer{margin-top:16px;font-size:12px;color:var(--mut)}
 <div id="splash" hidden><span class="spin"></span>Reconnexion en cours…</div>
 <div id="app" hidden>
 <div class="bar">
+ <nav id="tabs" class="tabs" hidden><button class="tab" data-p="AE">Appels entrants</button><button class="tab" data-p="HI">Historisation</button></nav>
   <div class="usr"><details class="dd pk"><summary>Thème et fond</summary><div class="ddp"><p class="mut pkt">Thème</p><div id="themes" class="pkr"></div><p class="mut pkt">Fond animé</p><div id="bgsw" class="pkr"></div></div></details><select id="bgs" hidden><option value="aurora">Aurore</option><option value="stars">Constellation</option><option value="grid">Grille néon</option><option value="waves">Vagues</option><option value="bulles">Bulles</option><option value="pluie">Pluie</option><option value="lucioles">Lucioles</option><option value="ondes">Ondes</option><option value="none">Aucun</option></select><span class="mut" id="who"></span><button class="lnk" id="rf">Actualiser</button><button class="lnk" id="out">Se déconnecter</button></div>
 </div>
 <div id="p2">
@@ -181,6 +183,34 @@ footer{margin-top:16px;font-size:12px;color:var(--mut)}
     <article class="card c12"><div class="hd"><h2>Jour de la semaine et tranche horaire</h2><div class="hdc"><span class="seg" id="aheat"><button data-m="n">Appels reçus</button><button data-m="a">Taux d'abandon</button></span><button class="exp" type="button" data-exp="ae-heat" title="Exporter ce tableau en CSV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>CSV</button></div></div><div class="tb" id="heat"></div></article>
    </section>
    <footer id="anote">Durées calculées sur les appels traités. Traités en moins de 20 s : part des appels traités décrochés en moins de 20 s. DMT = conversation + post-appel.</footer>
+  </div>
+ </main>
+</div>
+<div id="p3" hidden>
+ <header class="top">
+  <div><h1>Historisation des appels</h1><p class="mut" id="hper"></p></div>
+  <div class="flt">
+   <label>Du <input type="date" id="hfrom"></label>
+   <label>Au <input type="date" id="hto"></label>
+   <span id="hpre" class="seg"><button data-d="30">30 jours</button><button data-d="90">3 mois</button><button data-d="0">Tout</button></span>
+   <span id="hdd"></span>
+   <span id="hst" class="seg"></span>
+   <label>Recherche <input type="search" id="hq" placeholder="Client, téléphone, texte…" autocomplete="off"></label>
+   <button class="lnk" id="hrst">Réinitialiser</button>
+  </div>
+  <p class="mut" id="hcnt" aria-live="polite"></p>
+  <span class="logo" role="img" aria-label="Connecteo"></span>
+ </header>
+ <main>
+  <p class="mut" id="hstate" style="padding:6px 0">Chargement de l’historisation…</p>
+  <div id="hbody" hidden>
+   <section class="hero" id="hhero"></section>
+   <section class="pills" id="hkp"></section>
+   <section class="grid">
+    <article class="card c8"><div class="hd"><h2>Appels historisés par jour</h2><button class="exp" type="button" data-exp="hi-hi1" title="Exporter ce graphique en CSV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>CSV</button></div><div class="cv"><canvas id="hi1"></canvas></div></article><article class="card c4"><div class="hd"><h2>Statut final de l’appel</h2><button class="exp" type="button" data-exp="hi-hi2" title="Exporter ce graphique en CSV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>CSV</button></div><div class="cv"><canvas id="hi2"></canvas></div></article><article class="card c6"><div class="hd"><h2>Appels par produit</h2><button class="exp" type="button" data-exp="hi-hi3" title="Exporter ce graphique en CSV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>CSV</button></div><div class="cv t"><canvas id="hi3"></canvas></div></article><article class="card c6"><div class="hd"><h2>Qualification 1 : type de demande</h2><button class="exp" type="button" data-exp="hi-hi4" title="Exporter ce graphique en CSV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>CSV</button></div><div class="cv t"><canvas id="hi4"></canvas></div></article><article class="card c6"><div class="hd"><h2>Qualification 2 : sujet de l’appel</h2><button class="exp" type="button" data-exp="hi-hi5" title="Exporter ce graphique en CSV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>CSV</button></div><div class="cv t"><canvas id="hi5"></canvas></div></article><article class="card c6"><div class="hd"><h2>Statut final par produit</h2><button class="exp" type="button" data-exp="hi-hi6" title="Exporter ce graphique en CSV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>CSV</button></div><div class="cv t"><canvas id="hi6"></canvas></div></article>
+    <article class="card c12"><div class="hd"><h2>Historique des appels</h2><button class="exp" type="button" data-exp="hi-tab" title="Exporter ce tableau en CSV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>CSV</button></div><div class="tb" style="max-height:520px"><table id="htab"></table></div></article>
+   </section>
+   <footer id="hnote"></footer>
   </div>
  </main>
 </div>
@@ -437,6 +467,92 @@ new MutationObserver(render).observe(document.documentElement,{attributes:true,a
 };
 </script>
 <script>
+window.startHI=function(DATA){
+if(window.__init_hi)return;window.__init_hi=1;
+const $=s=>document.querySelector(s),css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fm=n=>n==null?'—':Math.round(n).toLocaleString('fr-FR'),P=(a,b)=>b?a/b*100:null,fp=v=>v==null?'—':v.toFixed(1).replace('.',',')+' %';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fd=d=>new Date(d+'T00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
+const nf=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),hh=h=>String(h).padStart(2,'0')+'h';
+const short=s=>s.length>26?s.slice(0,25)+'…':s,clean=s=>String(s||'').replace(/\\n/g,'\n').trim();
+const ph=t=>{const d=String(t||'').replace(/\D/g,'');if(/^3[2-8]\d{7}$/.test(d))return '0'+d.slice(0,2)+' '+d.slice(2,4)+' '+d.slice(4,7)+' '+d.slice(7);if(/^2613[2-8]\d{7}$/.test(d))return '+261 '+d.slice(3,5)+' '+d.slice(5,7)+' '+d.slice(7,10)+' '+d.slice(10);return String(t||'')};
+const NR='(non renseigné)',SAV='Clôturé SAV',BO='Réassigné B.O';
+const RW=DATA.rows.map(r=>({t:r[0],d:r[0].slice(0,10),h:+r[0].slice(11,13),c:r[1],tel:ph(r[2]),m:r[3],p:r[4],pr:r[5]||NR,de:r[6],so:r[7],q1:r[8]||NR,q2:r[9]||NR,s:r[10]||NR}));
+RW.forEach(r=>r.x=nf([r.c,r.tel,r.m,r.p,r.pr,r.q1,r.q2,r.s,r.de,r.so].join(' ')));
+$('#hstate').hidden=false;
+if(!RW.length){$('#hstate').textContent='Aucune donnée dans l’onglet AE HISTO.';return}
+$('#hstate').hidden=true;$('#hbody').hidden=false;
+const ds=RW.map(r=>r.d).sort(),d0=ds[0],d1=ds[ds.length-1],hF=$('#hfrom'),hT=$('#hto'),F={};let st='all',SHOWN=[];
+hF.min=hT.min=d0;hF.max=hT.max=d1;hF.value=d0;hT.value=d1;
+const uniq=k=>[...new Set(RW.map(r=>r[k]))].sort((a,b)=>a.localeCompare(b,'fr'));
+function dd(key,label){const v=uniq(key),S=new Set(v),el=document.createElement('details');F[key]=S;el.className='dd';
+ el.innerHTML=`<summary></summary><div class="ddp"><div class="ddb"><button data-a="all">Tous</button><button data-a="none">Aucun</button></div><div>${v.map((n,i)=>`<label><input type="checkbox" data-i="${i}" checked> ${esc(n)}</label>`).join('')}</div></div>`;
+ const sum=el.querySelector('summary'),sy=()=>{[...el.querySelectorAll('input')].forEach(c=>c.checked=S.has(v[+c.dataset.i]));sum.textContent=`${label} (${S.size}/${v.length})`};
+ el.querySelector('.ddp').onchange=e=>{const n=v[+e.target.dataset.i];e.target.checked?S.add(n):S.delete(n);sy();render()};
+ el.querySelector('.ddb').onclick=e=>{const a=e.target.dataset.a;if(!a)return;S.clear();if(a==='all')v.forEach(x=>S.add(x));sy();render()};
+ sy();$('#hdd').append(el);S.reset=()=>{v.forEach(x=>S.add(x));sy()}}
+dd('pr','Produit');dd('q1','Qualification 1');dd('q2','Qualification 2');
+$('#hst').innerHTML=['all',...uniq('s')].map(v=>`<button data-s="${esc(v)}">${v==='all'?'Tous les statuts':esc(v)}</button>`).join('');
+[...$('#hst').children].forEach(b=>b.onclick=()=>{st=b.dataset.s;render()});
+const shift=n=>new Date(Date.parse(d1+'T00:00:00Z')-(n-1)*864e5).toISOString().slice(0,10);
+[...$('#hpre').children].forEach(b=>b.onclick=()=>{const n=+b.dataset.d,s=n?shift(n):d0;hT.value=d1;hF.value=s<d0?d0:s;render()});
+hF.onchange=hT.onchange=$('#hq').oninput=()=>render();
+$('#hrst').onclick=()=>{hF.value=d0;hT.value=d1;$('#hq').value='';st='all';Object.values(F).forEach(S=>S.reset());render()};
+$('#htab').onclick=e=>{const tr=e.target.closest('tr.hr');if(!tr)return;const nx=tr.nextElementSibling;if(nx&&nx.classList.contains('hx')){nx.remove();return}
+ const r=SHOWN[+tr.dataset.i];tr.insertAdjacentHTML('afterend',`<tr class="hx"><td colspan="7"><b>Demande du client</b>\n${esc(clean(r.de))}\n\n<b>Solution proposée par l’agent</b>\n${esc(clean(r.so))}${r.m||r.p?`\n\n<b>Contact</b> : ${esc([r.m,r.p].filter(Boolean).join(' · '))}`:''}</td></tr>`)};
+const chs={};function mk(id,type,data,opt){chs[id]&&chs[id].destroy();chs[id]=new Chart($('#'+id),{type,data,options:Object.assign({responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:10,usePointStyle:true}}}},opt||{})})}
+const noLeg={legend:{display:false}};
+function render(){
+ const q=nf($('#hq').value.trim()),R=RW.filter(r=>r.d>=hF.value&&r.d<=hT.value&&F.pr.has(r.pr)&&F.q1.has(r.q1)&&F.q2.has(r.q2)&&(st==='all'||r.s===st)&&(!q||r.x.includes(q)));
+ wlTheme();[...$('#hst').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===st));
+ const teal=css('--teal'),amb=css('--amber'),cor=css('--coral'),nav=css('--navy'),sky=css('--sky'),PAL=[teal,nav,cor,amb,sky];
+ $('#hper').textContent=`Appels du ${fd(hF.value)} au ${fd(hT.value)}`;
+ $('#hcnt').textContent=R.length?`${fm(R.length)} appels sur ${fm(RW.length)}`:'Aucun appel sur cette sélection.';
+ const n=R.length,cnt=k=>{const o={};R.forEach(r=>o[r[k]]=(o[r[k]]||0)+1);return Object.entries(o).sort((a,b)=>b[1]-a[1])};
+ const sav=R.filter(r=>r.s===SAV).length,bo=R.filter(r=>r.s===BO).length,days=new Set(R.map(r=>r.d)).size;
+ const hv=v=>{if(v==null)return '—';const a=v.toFixed(1).split('.');return `${a[0]}<small>,${a[1]} %</small>`};
+ $('#hhero').innerHTML=[['Appels historisés',fm(n),`${days} jour(s) d’activité`,'h1'],[SAV,hv(P(sav,n)),`${fm(sav)} appels`,'h4'],[BO,hv(P(bo,n)),`${fm(bo)} appels`,'h3']].map(h=>`<div class="hc ${h[3]}"><span>${h[0]}</span><b>${h[1]}</b><em>${h[2]}</em></div>`).join('');
+ const tel={};R.forEach(r=>{const k=r.tel||r.c;tel[k]=(tel[k]||0)+1});const cl=Object.keys(tel).length,rep=Object.values(tel).filter(v=>v>1).length;
+ const top=k=>{const c=cnt(k);return c.length?c[0]:null},tp=top('pr'),t1=top('q1'),t2=top('q2'),HR={},BD={};R.forEach(r=>{HR[r.h]=(HR[r.h]||0)+1;BD[r.d]=(BD[r.d]||0)+1});
+ const ph1=Object.keys(HR).map(Number).sort((a,b)=>HR[b]-HR[a])[0],pd=Object.keys(BD).sort((a,b)=>BD[b]-BD[a])[0],sub=t=>t?`${fm(t[1])} appels (${fp(P(t[1],n))})`:'';
+ $('#hkp').innerHTML=[['Clients distincts',fm(cl),'selon le numéro de téléphone','n'],['Clients ayant rappelé',fm(rep),'au moins 2 appels sur la période','b'],['Appels par jour',days?(n/days).toFixed(1).replace('.',','):'—','moyenne sur les jours d’activité','n'],
+  ['Produit n°1',tp?short(tp[0]):'—',sub(tp),'g'],['Type de demande n°1',t1?short(t1[0]):'—',sub(t1),'g'],['Sujet n°1',t2?short(t2[0]):'—',sub(t2),'g'],
+  ['Heure la plus chargée',ph1==null?'—':hh(ph1),ph1==null?'':`${hh(ph1)} à ${hh(ph1+1)} : ${fm(HR[ph1])} appels`,'n'],['Jour le plus chargé',pd?fd(pd):'—',pd?`${fm(BD[pd])} appels`:'','n']].map(k=>`<div class="pl ${k[3]}"><div><span>${k[0]}</span><em>${k[2]}</em></div><b>${k[1]}</b></div>`).join('');
+ const SS=cnt('s').map(x=>x[0]),ks=Object.keys(BD).sort(),lab=k=>k.slice(8)+'/'+k.slice(5,7)+'/'+k.slice(2,4);
+ mk('hi1','bar',{labels:ks.map(lab),datasets:SS.map((s,i)=>({label:s,data:ks.map(k=>R.filter(r=>r.d===k&&r.s===s).length),backgroundColor:PAL[i%5],stack:'a',dl:{pos:'in'}}))},{scales:{x:{stacked:true,ticks:{maxTicksLimit:16,maxRotation:0}},y:{stacked:true,beginAtZero:true,ticks:{precision:0}}}});
+ mk('hi2','doughnut',{labels:SS,datasets:[{data:SS.map(s=>R.filter(r=>r.s===s).length),backgroundColor:PAL,borderColor:css('--card'),dl:{}}]},{cutout:'50%'});
+ const hb=(id,k,c,x)=>{const a=cnt(k).slice(0,x||10);mk(id,'bar',{labels:a.map(v=>short(v[0])),datasets:[{label:'Appels',data:a.map(v=>v[1]),backgroundColor:c,dl:{}}]},{indexAxis:'y',plugins:noLeg,scales:{x:{beginAtZero:true,ticks:{precision:0}}},layout:{padding:{right:34}}});return a};
+ const A3=hb('hi3','pr',nav),A4=hb('hi4','q1',teal),A5=hb('hi5','q2',sky);
+ const pr8=cnt('pr').slice(0,8).map(x=>x[0]);
+ mk('hi6','bar',{labels:pr8.map(short),datasets:SS.map((s,i)=>({label:s,data:pr8.map(p=>R.filter(r=>r.pr===p&&r.s===s).length),backgroundColor:PAL[i%5],stack:'a',dl:{pos:'in'}}))},{indexAxis:'y',scales:{x:{stacked:true,beginAtZero:true,ticks:{precision:0}},y:{stacked:true}}});
+ SHOWN=R.slice().sort((a,b)=>a.t<b.t?1:-1);const cap=SHOWN.slice(0,300);SHOWN=cap;
+ $('#htab').innerHTML='<tr><th>Date et heure</th><th>Client</th><th>Téléphone</th><th>Produit</th><th>Qualification 1</th><th>Qualification 2</th><th>Statut</th></tr>'+(cap.length?cap.map((r,i)=>`<tr class="hr" data-i="${i}" tabindex="0"><td class="n">${r.d.slice(8)}/${r.d.slice(5,7)}/${r.d.slice(2,4)} ${r.t.slice(11,16)}</td><td>${esc(r.c)}</td><td class="n">${esc(r.tel)}</td><td>${esc(r.pr)}</td><td>${esc(r.q1)}</td><td>${esc(r.q2)}</td><td><span class="tag${r.s===SAV?' ok':''}">${esc(r.s)}</span></td></tr>`).join(''):'<tr><td colspan="7">Aucun appel sur cette sélection.</td></tr>');
+ $('#hnote').textContent=R.length>300?`Les 300 appels les plus récents sont affichés sur ${fm(R.length)} ; l’export CSV contient tous les appels de la sélection.`:'Cliquez sur une ligne pour lire la demande du client et la solution proposée.';
+ const E=window.WLEXPORT;
+ E['hi-hi1']={filename:'historisation-par-jour.csv',headers:['Jour',...SS],rows:ks.map(k=>[lab(k),...SS.map(s=>R.filter(r=>r.d===k&&r.s===s).length)])};
+ E['hi-hi2']={filename:'historisation-statut-final.csv',headers:['Statut','Appels'],rows:cnt('s')};
+ E['hi-hi3']={filename:'historisation-par-produit.csv',headers:['Produit','Appels'],rows:cnt('pr')};
+ E['hi-hi4']={filename:'historisation-qualification-1.csv',headers:['Qualification 1','Appels'],rows:cnt('q1')};
+ E['hi-hi5']={filename:'historisation-qualification-2.csv',headers:['Qualification 2','Appels'],rows:cnt('q2')};
+ E['hi-hi6']={filename:'historisation-statut-par-produit.csv',headers:['Produit',...SS],rows:cnt('pr').map(([p])=>[p,...SS.map(s=>R.filter(r=>r.pr===p&&r.s===s).length)])};
+ E['hi-tab']={filename:'historique-des-appels.csv',headers:['Date et heure','Client','Téléphone','Mail','Police/Imm','Produit','Détails de la demande','Solutions proposées','Qualification 1','Qualification 2','Statut final'],rows:R.slice().sort((a,b)=>a.t<b.t?1:-1).map(r=>[r.t,r.c,r.tel,r.m,r.p,r.pr,clean(r.de),clean(r.so),r.q1,r.q2,r.s])};
+ try{const wi=window.wlInfo,W={'hi-hi1':'Nombre d’appels historisés chaque jour, répartis selon le statut final de l’appel.','hi-hi2':'Part des appels clôturés par le SAV et part des appels réassignés au back-office.','hi-hi3':'Produits pour lesquels les clients appellent le plus (10 premiers).','hi-hi4':'Type de demande du client (qualification 1) : information, assistance, réclamation…','hi-hi5':'Sujet précis de l’appel (qualification 2), les 10 plus fréquents.','hi-hi6':'Pour chacun des 8 produits les plus appelés : appels clôturés au SAV ou réassignés au back-office.'},Rd={};
+  if(n){const dm=Object.keys(BD).sort((a,b)=>BD[b]-BD[a])[0];
+   Rd['hi-hi1']=[`Jour le plus chargé : ${fd(dm)} avec ${fm(BD[dm])} appels.`,`En moyenne ${(n/ks.length).toFixed(1).replace('.',',')} appels par jour d’activité.`];
+   Rd['hi-hi2']=cnt('s').map(([s,c])=>`${s} : ${fp(P(c,n))} des appels (${fm(c)}).`);
+   Rd['hi-hi3']=[tp&&`${tp[0]} représente ${fp(P(tp[1],n))} des appels.`,A3.length>1&&`${A3.length} produit(s) concernés dans les 10 premiers.`];
+   Rd['hi-hi4']=[t1&&`Demande la plus fréquente : ${t1[0]} (${fp(P(t1[1],n))}).`];
+   Rd['hi-hi5']=[t2&&`Sujet le plus fréquent : ${t2[0]} (${fp(P(t2[1],n))}).`];
+   const pb=pr8.map(p=>{const L=R.filter(r=>r.pr===p);return[p,L.length,P(L.filter(r=>r.s===BO).length,L.length)]}).filter(x=>x[1]>=5).sort((a,b)=>b[2]-a[2])[0];
+   Rd['hi-hi6']=[pb&&`Plus forte part de réassignation au B.O : ${pb[0]} (${fp(pb[2])} sur ${fm(pb[1])} appels).`]}
+  Object.keys(W).forEach(k=>wi(k,W[k],Rd[k]))}catch(e){}
+}
+render();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
+new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+};
+</script>
+<script>
 (function(){
 const R=document.documentElement,$=s=>document.querySelector(s),KEY='aro_theme';
 const T=[['neon','Néon','#00F0FF','#FF2BD6'],['light','Clair','#0E8A86','#D9E1E8'],['ocean','Océan','#22D3EE','#2563EB'],['sunset','Crépuscule','#FF9F43','#FF4D6D'],['foret','Forêt','#34D399','#A3E635'],['sable','Sable','#B45309','#F6F0E6']];
@@ -459,13 +575,21 @@ const hm=()=>new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-dig
 const getTok=()=>{try{const v=sessionStorage.getItem(SK);if(v)return v}catch(x){}const m=/^aro:([^|]+)/.exec(window.name||'');return m?m[1]:null};
 const setTok=v=>{try{sessionStorage.setItem(SK,v)}catch(x){}try{window.name='aro:'+v}catch(x){}};
 const clear=()=>{try{sessionStorage.removeItem(SK)}catch(x){}try{if(/^aro:/.test(window.name))window.name=''}catch(x){}};
-let entered=false,busy=false,ok=false;
+let entered=false,busy=false,ok=false,hbusy=false,hok=false,PAGES=['AE'],cur='AE';
 async function loadAE(){if(ok||busy)return;busy=true;const s=$('#astate');s.hidden=false;s.innerHTML='<span class="spin"></span>Chargement des appels entrants…';
  try{const r=await call({a:'ae',t:getTok()});
   if(r.ok){ok=true;window.startAE(r)}else if(r.expired){clear();location.reload()}else s.textContent=r.msg||'Erreur de chargement.'}
  catch(x){s.textContent='Impossible de charger les appels entrants. Cliquez sur Actualiser pour réessayer.'}
  busy=false}
-function enter(who){if(entered)return;entered=true;$('#gate').hidden=true;$('#app').hidden=false;$('#who').textContent='Connecté : '+who+' (données de '+hm()+')';loadAE()}
+async function loadHI(){if(hok||hbusy)return;hbusy=true;const s=$('#hstate');s.hidden=false;s.innerHTML='<span class="spin"></span>Chargement de l’historisation…';
+ try{const r=await call({a:'histo',t:getTok()});
+  if(r.ok){hok=true;window.startHI(r)}else if(r.expired){clear();location.reload()}else s.textContent=r.msg||'Erreur de chargement.'}
+ catch(x){s.textContent='Impossible de charger l’historisation. Cliquez sur Actualiser pour réessayer.'}
+ hbusy=false}
+function tabs(){document.querySelectorAll('.tab').forEach(b=>{b.hidden=PAGES.indexOf(b.dataset.p)<0;b.setAttribute('aria-pressed',b.dataset.p===cur)});$('#tabs').hidden=PAGES.length<2}
+function go(p){cur=p;$('#p2').hidden=p!=='AE';$('#p3').hidden=p!=='HI';tabs();if(p==='AE'&&!ok)loadAE();if(p==='HI'&&!hok)loadHI();try{history.replaceState(null,'',location.pathname+location.search+'#'+p.toLowerCase())}catch(x){}}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>go(b.dataset.p));
+function enter(who,pages){if(entered)return;entered=true;PAGES=pages&&pages.length?pages:['AE'];$('#gate').hidden=true;$('#app').hidden=false;$('#who').textContent='Connecté : '+who+' (données de '+hm()+')';const hs=(location.hash||'').slice(1).toUpperCase();go(PAGES.indexOf(hs)>-1?hs:PAGES[0])}
 async function login(){
  const l=$('#lg').value,p=$('#pw').value,b=$('#go'),e=$('#err');e.textContent='';
  if(!l.trim()||!p){e.textContent='Saisissez votre login et votre mot de passe.';return}
@@ -473,7 +597,7 @@ async function login(){
  b.disabled=true;b.textContent='Vérification…';
  try{const r=await call({a:'login',l:l,p:p});
   if(!r.ok){e.textContent=r.msg||'Login ou mot de passe incorrect.';$('#pw').value='';$('#pw').focus()}
-  else{setTok(r.t);enter(r.user)}}
+  else{setTok(r.t);enter(r.user,r.pages)}}
  catch(x){e.textContent='Impossible de joindre le serveur. Vérifiez votre connexion.'}
  b.disabled=false;b.textContent='Se connecter'}
 $('#go').onclick=login;
@@ -485,7 +609,7 @@ $('#out').onclick=async()=>{const t=getTok();try{if(t)await call({a:'logout',t:t
  const fail=m=>{$('#splash').hidden=true;$('#gate').hidden=false;$('#err').textContent=m};
  $('#gate').hidden=true;$('#splash').hidden=false;
  try{const r=await call({a:'data',t:t});
-  if(r.ok){$('#splash').hidden=true;enter(r.user)}
+  if(r.ok){$('#splash').hidden=true;enter(r.user,r.pages)}
   else if(r.expired){clear();fail('Votre session a expiré. Reconnectez-vous.')}
   else fail((r.msg||'Erreur du serveur.')+' Actualisez la page pour réessayer.')}
  catch(x){fail('Impossible de joindre le serveur. Vérifiez votre connexion puis actualisez la page.')}})();
